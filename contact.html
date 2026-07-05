@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Ashley OLUSAYO</title>
+    <link rel="stylesheet" href="css/style2.css">
+</head>
+<body>
+<div class="bigbg">
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">AcademicPortfolio</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="projects.html">Research & Projects</a></li>
+                <li><a href="planner.html">Academic Planner</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-hero animate-slide-left">
+        <span class="page-eyebrow">let's connect</span>
+        <h1 class="page-title">Get In Touch</h1>
+        <p class="page-intro">
+            Have a question, opportunity, or feedback on my work? Send me a message
+            and I'll get back to you.
+        </p>
+    </section>
+
+    <section class="section-block animate-fade-in">
+        <div class="contact-layout">
+
+            <form class="contact-form reveal-left" id="contactForm" novalidate>
+
+                <div class="form-success" id="formSuccess">
+                    Thanks for reaching out — your message has been received!
+                </div>
+
+                <div class="form-group" id="nameGroup">
+                    <label for="nameField">Full Name</label>
+                    <input type="text" id="nameField" name="name" placeholder="Your full name">
+                    <span class="error-text" id="nameError"></span>
+                </div>
+
+                <div class="form-group" id="emailGroup">
+                    <label for="emailField">Email Address</label>
+                    <input type="text" id="emailField" name="email" placeholder="you@example.com">
+                    <span class="error-text" id="emailError"></span>
+                </div>
+
+                <div class="form-group" id="phoneGroup">
+                    <label for="phoneField">Phone Number</label>
+                    <input type="text" id="phoneField" name="phone" placeholder="Digits only, e.g. 08012345678">
+                    <span class="error-text" id="phoneError"></span>
+                </div>
+
+                <div class="form-group" id="messageGroup">
+                    <label for="messageField">Message</label>
+                    <textarea id="messageField" name="message" rows="5" placeholder="Write your message..."></textarea>
+                    <span class="error-text" id="messageError"></span>
+                </div>
+
+                <button type="submit" class="form-submit-btn">Send Message</button>
+            </form>
+
+            <ul class="contact-info-list reveal-right">
+                <li>
+                    <strong>Location</strong>
+                    Port Harcourt, Rivers State, Nigeria
+                </li>
+                <li>
+                    <strong>Email</strong>
+                    a.olusayo1128@miva.edu.ng
+                </li>
+                <li>
+                    <strong>Availability</strong>
+                    Open to internships, collaborations, and academic projects.
+                </li>
+            </ul>
+
+        </div>
+    </section>
+
+    <div class="footer-matrix">
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 01 //</span>
+            <span class="matrix-label">Information Security</span>
+        </div>
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 02 //</span>
+            <span class="matrix-label">Agentic AI Ecosystems</span>
+        </div>
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 03 //</span>
+            <span class="matrix-label">Model Context Protocols</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ashley Olusayo | Academic Portfolio. Built with absolute modern precision.</p>
+    </footer>
+
+    <script>
+        // mobile nav toggle
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+        navToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("nav-open");
+        });
+
+        // scroll reveal animation
+        const revealTargets = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale, .data-table tbody tr");
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("reveal-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealTargets.forEach(function (el) { revealObserver.observe(el); });
+
+
+        // form validation
+        const form = document.getElementById("contactForm");
+        const successBox = document.getElementById("formSuccess");
+
+        const fields = {
+            name: { input: document.getElementById("nameField"), group: document.getElementById("nameGroup"), error: document.getElementById("nameError") },
+            email: { input: document.getElementById("emailField"), group: document.getElementById("emailGroup"), error: document.getElementById("emailError") },
+            phone: { input: document.getElementById("phoneField"), group: document.getElementById("phoneGroup"), error: document.getElementById("phoneError") },
+            message: { input: document.getElementById("messageField"), group: document.getElementById("messageGroup"), error: document.getElementById("messageError") }
+        };
+
+        function setError(fieldKey, message) {
+            fields[fieldKey].group.classList.add("has-error");
+            fields[fieldKey].error.textContent = message;
+        }
+
+        function clearError(fieldKey) {
+            fields[fieldKey].group.classList.remove("has-error");
+            fields[fieldKey].error.textContent = "";
+        }
+
+        function isValidEmail(value) {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(value);
+        }
+
+        function isDigitsOnly(value) {
+            const digitPattern = /^[0-9]+$/;
+            return digitPattern.test(value);
+        }
+
+        function validateForm() {
+            let isValid = true;
+
+            const nameValue = fields.name.input.value.trim();
+            const emailValue = fields.email.input.value.trim();
+            const phoneValue = fields.phone.input.value.trim();
+            const messageValue = fields.message.input.value.trim();
+
+            if (nameValue === "") {
+                setError("name", "Please enter your name.");
+                isValid = false;
+            } else {
+                clearError("name");
+            }
+
+            if (emailValue === "") {
+                setError("email", "Please enter your email address.");
+                isValid = false;
+            } else if (!isValidEmail(emailValue)) {
+                setError("email", "Please enter a valid email address.");
+                isValid = false;
+            } else {
+                clearError("email");
+            }
+
+            if (phoneValue === "") {
+                setError("phone", "Please enter your phone number.");
+                isValid = false;
+            } else if (!isDigitsOnly(phoneValue)) {
+                setError("phone", "Phone number must contain digits only.");
+                isValid = false;
+            } else {
+                clearError("phone");
+            }
+
+            if (messageValue === "") {
+                setError("message", "Please enter a message.");
+                isValid = false;
+            } else {
+                clearError("message");
+            }
+
+            return isValid;
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            successBox.classList.remove("visible");
+
+            if (validateForm()) {
+                successBox.classList.add("visible");
+                form.reset();
+            }
+        });
+
+        Object.keys(fields).forEach(function (key) {
+            fields[key].input.addEventListener("input", function () {
+                clearError(key);
+            });
+        });
+    </script>
+</div>
+</body>
+</html>

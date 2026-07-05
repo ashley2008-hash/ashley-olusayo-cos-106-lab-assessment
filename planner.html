@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Planner | Ashley OLUSAYO</title>
+    <link rel="stylesheet" href="css/style2.css">
+</head>
+<body>
+<div class="bigbg">
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">AcademicPortfolio</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="projects.html">Research & Projects</a></li>
+                <li><a href="planner.html" class="active">Academic Planner</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-hero animate-slide-left">
+        <span class="page-eyebrow">stay on track</span>
+        <h1 class="page-title">Academic Planner</h1>
+        <p class="page-intro">
+            Add tasks, mark them complete, and remove them as your workload shifts.
+        </p>
+    </section>
+
+    <section class="section-block animate-fade-in">
+        <div class="planner-panel reveal-scale">
+
+            <form class="planner-form" id="taskForm">
+                <input type="text" id="taskInput" placeholder="e.g. Revise Chapter 3 for COS 106 quiz" autocomplete="off">
+                <button type="submit" class="planner-add-btn">Add Task</button>
+            </form>
+
+            <div class="planner-stats">
+                <span id="totalStat">0 tasks</span>
+                <span id="doneStat">0 completed</span>
+            </div>
+
+            <ul class="task-list" id="taskList"></ul>
+
+            <p class="planner-empty" id="emptyState">No tasks yet — add your first academic task above.</p>
+        </div>
+    </section>
+  <!-- Multimedia: school anthem -->
+<section class="section-block">
+    <h2 class="section-heading">School Anthem</h2>
+    <p class="page-intro" style="margin-bottom:1rem;">
+        A recording of the Miva University anthem.
+    </p>
+    <div class="media-block reveal-scale">
+        <audio controls>
+            <source src="assets/mivaanthem.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+</section>
+ 
+
+    <div class="footer-matrix">
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 01 //</span>
+            <span class="matrix-label">Information Security</span>
+        </div>
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 02 //</span>
+            <span class="matrix-label">Agentic AI Ecosystems</span>
+        </div>
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 03 //</span>
+            <span class="matrix-label">Model Context Protocols</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ashley Olusayo | Academic Portfolio. Built with absolute modern precision.</p>
+    </footer>
+
+    <script>
+        // mobile nav toggle
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+        navToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("nav-open");
+        });
+
+        // scroll reveal animation
+        const revealTargets = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale, .data-table tbody tr");
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("reveal-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealTargets.forEach(function (el) { revealObserver.observe(el); });
+
+
+        // task list stored as an array of objects
+        let tasks = []; // { id, text, completed }
+        let nextId = 1;
+
+        const form = document.getElementById("taskForm");
+        const input = document.getElementById("taskInput");
+        const list = document.getElementById("taskList");
+        const emptyState = document.getElementById("emptyState");
+        const totalStat = document.getElementById("totalStat");
+        const doneStat = document.getElementById("doneStat");
+
+        function addTask(text) {
+            tasks.push({ id: nextId++, text: text, completed: false });
+        }
+
+        function removeTask(id) {
+            tasks = tasks.filter(function (task) {
+                return task.id !== id;
+            });
+        }
+
+        function toggleTask(id) {
+            tasks = tasks.map(function (task) {
+                if (task.id === id) {
+                    task.completed = !task.completed;
+                }
+                return task;
+            });
+        }
+
+        function renderTasks() {
+            list.innerHTML = "";
+
+            if (tasks.length === 0) {
+                emptyState.style.display = "block";
+            } else {
+                emptyState.style.display = "none";
+            }
+
+            tasks.forEach(function (task) {
+                const li = document.createElement("li");
+                li.className = "task-item" + (task.completed ? " completed" : "");
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.completed;
+                checkbox.addEventListener("change", function () {
+                    toggleTask(task.id);
+                    renderTasks();
+                });
+
+                const span = document.createElement("span");
+                span.className = "task-text";
+                span.textContent = task.text;
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.className = "task-delete";
+                deleteBtn.type = "button";
+                deleteBtn.textContent = "Delete";
+                deleteBtn.addEventListener("click", function () {
+                    removeTask(task.id);
+                    renderTasks();
+                });
+
+                li.appendChild(checkbox);
+                li.appendChild(span);
+                li.appendChild(deleteBtn);
+                list.appendChild(li);
+            });
+
+            const completedCount = tasks.filter(function (t) { return t.completed; }).length;
+            totalStat.textContent = tasks.length + (tasks.length === 1 ? " task" : " tasks");
+            doneStat.textContent = completedCount + " completed";
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const value = input.value.trim();
+            if (value === "") {
+                input.focus();
+                return;
+            }
+            addTask(value);
+            input.value = "";
+            renderTasks();
+        });
+
+        // starter tasks
+        addTask("Submit COS 106 term project");
+        addTask("Review AI ethics reading for next class");
+        renderTasks();
+    </script>
+</div>
+</body>
+</html>

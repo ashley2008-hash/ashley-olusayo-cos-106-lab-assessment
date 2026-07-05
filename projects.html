@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research &amp; Projects | Ashley OLUSAYO</title>
+    <link rel="stylesheet" href="css/style2.css">
+</head>
+<body>
+<div class="bigbg">
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">AcademicPortfolio</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="projects.html" class="active">Research & Projects</a></li>
+                <li><a href="planner.html">Academic Planner</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="page-hero animate-slide-left">
+        <span class="page-eyebrow">what i've built</span>
+        <h1 class="page-title">Research &amp; Projects</h1>
+        <p class="page-intro">
+            A selection of projects that reflect my growing interest in secure systems,
+            AI automation, and practical web development.
+        </p>
+    </section>
+
+    <section class="section-block animate-fade-in">
+        <div class="card-grid reveal-group">
+
+            <article class="project-card reveal-scale">
+                <img src="assets/netcad.png" alt="Network security monitoring dashboard screenshot" class="project-thumb">
+                <div class="project-body">
+                    <h3>Network Intrusion Monitor</h3>
+                    <p>
+                        A lightweight dashboard that simulates real-time network traffic monitoring,
+                        flagging suspicious connection patterns and logging alerts for review.
+                        Built to practice fundamentals of packet inspection and alert design.
+                    </p>
+                    <a href="#" class="project-link">View Repository &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal-scale">
+                <img src="assets/AI.png" alt="AI study assistant interface screenshot" class="project-thumb">
+                <div class="project-body">
+                    <h3>AI Study Companion</h3>
+                    <p>
+                        An agentic assistant prototype that helps students break down study goals
+                        into daily tasks and answers course-related questions using a simple
+                        retrieval workflow. Built while learning agentic AI design patterns.
+                    </p>
+                    <a href="#" class="project-link">View Repository &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card reveal-scale">
+                <img src="assets/shopfront.jpeg" alt="E-commerce storefront screenshot" class="project-thumb">
+                <div class="project-body">
+                    <h3>Student Marketplace Storefront</h3>
+                    <p>
+                        A Shopify-based storefront concept designed for the Port Harcourt market,
+                        covering product research, niche selection, and storefront customization
+                        for a small catalogue of everyday tech accessories.
+                    </p>
+                    <a href="#" class="project-link">View Live Store &rarr;</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="section-block">
+        <h2 class="section-heading">Tech Stack Summary</h2>
+        <div class="table-scroll reveal"><table class="data-table">
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Core Technologies</th>
+                    <th>Focus Area</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Network Intrusion Monitor</td>
+                    <td>HTML, CSS, JavaScript, python</td>
+                    <td>Cyber Security</td>
+                </tr>
+                <tr>
+                    <td>AI Study Companion</td>
+                    <td>Python, Prompt Design, JavaScript</td>
+                    <td>Agentic AI</td>
+                </tr>
+                <tr>
+                    <td>Student Marketplace Storefront</td>
+                    <td>Shopify, Liquid, CSS</td>
+                    <td>E-commerce</td>
+                </tr>
+            </tbody>
+        </table></div>
+    </section>
+
+    <div class="footer-matrix">
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 01 //</span>
+            <span class="matrix-label">Information Security</span>
+        </div>
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 02 //</span>
+            <span class="matrix-label">Agentic AI Ecosystems</span>
+        </div>
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 03 //</span>
+            <span class="matrix-label">Model Context Protocols</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ashley Olusayo | Academic Portfolio. Built with absolute modern precision.</p>
+    </footer>
+
+    <script>
+        // mobile nav toggle
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+        navToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("nav-open");
+        });
+
+        // scroll reveal animation
+        const revealTargets = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale, .data-table tbody tr");
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("reveal-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealTargets.forEach(function (el) { revealObserver.observe(el); });
+
+    </script>
+
+</div>
+</body>
+</html>

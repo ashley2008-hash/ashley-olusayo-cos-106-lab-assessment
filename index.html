@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Portfolio | Ashley OLUSAYO</title>
+    <link rel="stylesheet" href="css/style2.css">
+</head>
+<body>
+<div class="bigbg">
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">AcademicPortfolio</div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Me</a></li>
+                <li><a href="projects.html">Research & Projects</a></li>
+                <li><a href="planner.html">Academic Planner</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-container">
+        
+        <div class="hero-top-headers animate-slide-left">
+            <span class="welcome-text">hello there!</span>
+            <h1 class="hero-name-heading">
+                <span class="im-prefix">i'm</span> 
+                <span class="first-name">Ashley</span> 
+                <span class="surname">OLUSAYO</span>
+            </h1>
+        </div>
+
+        <div class="hero-main-layout">
+            
+            <div class="hero-details-side">
+                <div class="professional-title">
+                    <span id="changing-text">Cyber Security Student</span>
+                </div>
+                    <br>
+                    <br>
+                <p class="hero-description animate-fade-in">
+                    Specializing in digital defense systems, network security infrastructure, and exploring modern advancements in AI automation architectures.
+                </p>
+                
+                <div class="cta-wrapper animate-slide-up-btn">
+                    <div class="cta-glow-layer"></div>
+                    <a href="projects.html" class="cta-button">View Projects &rarr;</a>
+                </div>
+            </div>
+
+            <div class="hero-image-frame animate-slide-up-img">                
+                <img src="assets/profilepic.png" alt="Ashley Olusayo" class="large-profile-img">
+                <img src="assets/bot1.png" alt="Robot Accent" class="floating-tech floating-robot">
+            </div>
+
+        </div>
+
+    </section>
+    <!-- Multimedia: school anthem -->
+<section class="section-block">
+    <h2 class="section-heading">School Anthem</h2>
+    <p class="page-intro" style="margin-bottom:1rem;">
+        A recording of the Miva University anthem.
+    </p>
+    <div class="media-block reveal-scale">
+        <audio controls>
+            <source src="assets/mivaanthem.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+</section>
+ 
+    <div class="footer-matrix">
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 01 //</span>
+            <span class="matrix-label">Information Security</span>
+        </div>
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 02 //</span>
+            <span class="matrix-label">Agentic AI Ecosystems</span>
+        </div>
+        <div class="matrix-item reveal">
+            <span class="matrix-num">RESEARCH 03 //</span>
+            <span class="matrix-label">Model Context Protocols</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ashley Olusayo | Academic Portfolio. Built with absolute modern precision.</p>
+    </footer>
+
+    <script>
+        // mobile nav toggle
+        const navToggle = document.getElementById("navToggle");
+        const navLinks = document.getElementById("navLinks");
+        navToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("nav-open");
+        });
+
+        // scroll reveal animation
+        const revealTargets = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale, .data-table tbody tr");
+        const revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("reveal-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealTargets.forEach(function (el) { revealObserver.observe(el); });
+
+
+        // rotates the title text every few seconds
+        const words = ["Cyber Security Student", "AI engineer "];
+        let titleIdx = 0;
+        const textEl = document.getElementById("changing-text");
+
+        setInterval(() => {
+            textEl.style.opacity = "0";
+            textEl.style.transform = "translateY(-10px)";
+            setTimeout(() => {
+                titleIdx = (titleIdx + 1) % words.length;
+                textEl.textContent = words[titleIdx];
+                textEl.style.opacity = "1";
+                textEl.style.transform = "translateY(0px)";
+            }, 400); 
+        }, 3000);
+
+        // typing effect for the bio text, switches every 10s
+        const bioTextTarget = document.querySelector(".hero-description");
+        const bioVariants = [
+            "I'm studying BSc Cyber Security at Miva Open University, specializing in digital defense systems, network security infrastructure, and exploring modern advancements in AI automation architectures.",
+            "Investigating intelligent autonomous ecosystems, secure data workflows, and developing robust defensive software architectures."
+        ];
+        let bioIdx = 0;
+        
+        function typeBioCycle() {
+            setTimeout(() => {
+                let currentText = bioVariants[bioIdx];
+
+                // erase current text first
+                let eraserTimer = setInterval(() => {
+                    if (currentText.length > 0) {
+                        currentText = currentText.slice(0, -1);
+                        bioTextTarget.textContent = currentText + "|"; 
+                    } else {
+                        clearInterval(eraserTimer);
+                        bioIdx = (bioIdx + 1) % bioVariants.length;
+                        let nextText = bioVariants[bioIdx];
+                        let charIdx = 0;
+
+                        // type out next line
+                        let typistTimer = setInterval(() => {
+                            if (charIdx <= nextText.length) {
+                                bioTextTarget.textContent = nextText.slice(0, charIdx) + "|";
+                                charIdx++;
+                            } else {
+                                clearInterval(typistTimer);
+                                bioTextTarget.textContent = nextText; 
+                                typeBioCycle(); 
+                            }
+                        }, 25); 
+                    }
+                }, 15); 
+            }, 10000); 
+        }
+        
+        typeBioCycle();
+    </script>
+</div>
+</body>
+</html>
